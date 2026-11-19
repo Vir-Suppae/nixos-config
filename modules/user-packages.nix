@@ -3,9 +3,9 @@
   users.users."vir-suppae" = {
     packages = with pkgs; [
       brave
-      fastfetch
+      # fastfetch
       inputs.wrappers.lib.wrapPackage (
-          { ... }: {
+          { pkgs, ... }: {
             inherit pkgs;
 
             package = pkgs.fastfetch;
