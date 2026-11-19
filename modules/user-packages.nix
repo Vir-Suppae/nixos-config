@@ -4,8 +4,8 @@
     packages = with pkgs; [
       brave
       # fastfetch
-      inputs.wrappers.lib.wrapPackage (
-          { pkgs, ... }: {
+      inputs.wrappers.lib.wrapPackage [ {inherit pkgs;} (
+          { ... }: {
             inherit pkgs;
 
             package = pkgs.fastfetch;
@@ -13,7 +13,7 @@
             flags = {
               "-c" = "${./configs/fastfetch.jsonc}";
             };
-          })
+          })]
       eza
       ripgrep
       fd
