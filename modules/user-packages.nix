@@ -3,7 +3,6 @@
   users.users."vir-suppae" = {
     packages = with pkgs; [
       brave
-      # fastfetch
       (inputs.wrappers.lib.wrapPackage (
           { ... }: {
             inherit pkgs;
@@ -17,7 +16,6 @@
       eza
       ripgrep
       fd
-      bat
       gh
       brightnessctl
       spotify-player
@@ -26,16 +24,7 @@
       libresprite
       tiled
       swaybg
-      luakit
       blockbench
-      wayland-utils
-      wl-clipboard
-      cliphist
-      grim
-      slurp
-      swappy
-      mako
-      wev
       nixd
       inkscape
       pinta
@@ -44,7 +33,6 @@
       btop
       ffmpeg
       _7zz
-      wayland-scanner
     ];
   };
 }

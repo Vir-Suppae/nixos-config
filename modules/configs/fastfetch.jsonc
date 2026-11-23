@@ -1,37 +1,6 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
-  "logo": {
-    "type": "small",
-    "source": "",
-    "color": {
-      "1": "",
-      "2": "",
-      "3": "",
-      "4": "",
-      "5": "",
-      "6": "",
-      "7": "",
-      "8": "",
-      "9": ""
-    },
-    "width": null,
-    "height": null,
-    "padding": {
-      "top": 0,
-      "left": 0,
-      "bottom": 0,
-      "right": 4
-    },
-    "printRemaining": true,
-    "preserveAspectRatio": false,
-    "cache": true,
-    "position": "top",
-    "animationFrame": 1,
-    "chafa": {
-      "fgOnly": false,
-      "symbols": "block+border+space-wide-inverted"
-    }
-  },
+  "logo": null,
   "display": {
     "stat": false,
     "pipe": false,
@@ -135,12 +104,6 @@
       }
     },
     {
-      "type": "separator",
-      "string": "-",
-      "outputColor": "",
-      "times": 0
-    },
-    {
       "type": "os",
       "keyIcon": ""
     },
@@ -149,18 +112,44 @@
       "keyIcon": "󰌢"
     },
     {
+      "type": "board",
+      "keyIcon": ""
+    },
+    {
+      "type": "kernel",
+      "keyIcon": ""
+    },
+    {
+      "type": "initsystem",
+      "keyIcon": "󰿄"
+    },
+    {
       "type": "uptime",
       "keyIcon": ""
     },
     {
-      "type": "battery",
-      "keyIcon": "",
-      "temp": false,
-      "percent": {
-        "green": 50,
-        "yellow": 20,
-        "type": 0
-      }
+      "type": "packages",
+      "keyIcon": "󰏖",
+      "disabled": [
+        "winget"
+      ],
+      "combined": false
+    },
+    {
+      "type": "shell",
+      "keyIcon": ""
+    },
+    {
+      "type": "monitor",
+      "keyIcon": "󰹑"
+    },
+    {
+      "type": "wallpaper",
+      "keyIcon": "󰸉"
+    },
+    {
+      "type": "terminal",
+      "keyIcon": ""
     },
     {
       "type": "cpu",
@@ -183,6 +172,25 @@
       }
     },
     {
+      "type": "memory",
+      "keyIcon": "",
+      "percent": {
+        "green": 50,
+        "yellow": 80,
+        "type": 0
+      }
+    },
+    {
+      "type": "swap",
+      "percent": {
+        "green": 50,
+        "yellow": 80,
+        "type": 0
+      },
+      "keyIcon": "󰓡",
+      "separate": false
+    },
+    {
       "type": "disk",
       "keyIcon": "",
       "showRegular": true,
@@ -202,89 +210,15 @@
       }
     },
     {
-      "type": "memory",
-      "keyIcon": "",
+      "type": "battery",
+      "keyIcon": "",
+      "temp": false,
       "percent": {
         "green": 50,
-        "yellow": 80,
+        "yellow": 20,
         "type": 0
       }
     },
-    {
-      "type": "physicalmemory",
-      "keyIcon": "󰑭",
-      "showEmptySlots": false
-    },
-    {
-      "type": "swap",
-      "percent": {
-        "green": 50,
-        "yellow": 80,
-        "type": 0
-      },
-      "keyIcon": "󰓡",
-      "separate": false
-    },
-    {
-      "type": "separator",
-      "string": "-",
-      "outputColor": "",
-      "times": 0
-    },
-    {
-      "type": "bios",
-      "keyIcon": ""
-    },
-    {
-      "type": "bootmgr",
-      "keyIcon": ""
-    },
-    {
-      "type": "board",
-      "keyIcon": ""
-    },
-    {
-      "type": "chassis",
-      "keyIcon": ""
-    },
-    {
-      "type": "kernel",
-      "keyIcon": ""
-    },
-    {
-      "type": "initsystem",
-      "keyIcon": "󰿄"
-    },
-    "break",
-    {
-      "type": "terminal",
-      "keyIcon": ""
-    },
-    {
-      "type": "shell",
-      "keyIcon": ""
-    },
-    {
-      "type": "packages",
-      "keyIcon": "󰏖",
-      "disabled": [
-        "winget"
-      ],
-      "combined": false
-    },
-    "break",
-    {
-      "type": "display",
-      "keyIcon": "󰍹",
-      "compactType": "none",
-      "preciseRefreshRate": false,
-      "order": null
-    },
-    {
-      "type": "de",
-      "keyIcon": ""
-    },
-    "break",
     {
       "type": "publicip",
       "keyIcon": "󰩠",
@@ -308,16 +242,24 @@
       "showAllIps": false,
       "namePrefix": ""
     },
-    "break",
     {
-      "type": "datetime",
-      "keyIcon": ""
+      "type": "dns",
+      "keyIcon": "󰇖",
+      "showType": "both"
+    },
+    {
+      "type": "wifi",
+      "keyIcon": "",
+      "percent": {
+        "green": 75,
+        "yellow": 50,
+        "type": 0
+      }
     },
     {
       "type": "locale",
       "keyIcon": ""
     },
-    "break",
     {
       "type": "vulkan",
       "keyIcon": ""
@@ -331,7 +273,6 @@
       "type": "opencl",
       "keyIcon": ""
     },
-    "break",
     {
       "type": "weather",
       "keyIcon": "󰖙",
@@ -339,21 +280,9 @@
       "outputFormat": "%t+-+%C+(%l)",
       "timeout": 0
     },
-    "break",
     {
-      "type": "colors",
-      "key": " ",
-      "keyIcon": "",
-      "symbol": "block",
-      "paddingLeft": 0,
-      "block": {
-        "width": 3,
-        "range": [
-          0,
-          15
-        ]
-      },
-      "brightness": "default"
+      "type": "version",
+      "keyIcon": ""
     }
   ]
 }

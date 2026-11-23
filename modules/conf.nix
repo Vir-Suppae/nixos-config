@@ -29,6 +29,8 @@
 
   users.groups.luanti = {};
 
+  environment.etc."assets".source = ./configs/assets;
+
   system.stateVersion = "26.05";
 
 }

@@ -98,6 +98,12 @@ in
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.luattyss
     scrap
     luanti-server
+    mako
+    libnotify
+    wev
+    wayland-utils
+    wl-clipboard
+    wayland-scanner
   ];
 
   fonts.packages = with pkgs; [ nerd-fonts.hack ];
