@@ -20,15 +20,6 @@
     extraGroups = [ "networkmanager" "wheel" ];
   };
 
-  users.users."luanti" = {
-    isSystemUser = true;
-    group = "luanti";
-    home = "/var/lib/luanti";
-    createHome = true;
-  };
-
-  users.groups.luanti = {};
-
   environment.etc."assets".source = ./configs/assets;
 
   system.stateVersion = "26.05";

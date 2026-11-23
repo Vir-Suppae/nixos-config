@@ -97,7 +97,6 @@ in
     unipicker
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.luattyss
     scrap
-    luanti-server
     mako
     libnotify
     wev

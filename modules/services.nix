@@ -30,18 +30,4 @@
     };
     dbus.enable = true;
   };
-
-  systemd.services = {
-    luanti = {
-      wantedBy = [ "multi-user.target" ];
-
-      serviceConfig = {
-        User = "luanti";
-        WorkingDirectory = "/var/lib/luanti";
-        Environment = "MINETEST_GAME_PATH=/var/lib/luanti/games";
-
-        ExecStart = "${pkgs.luanti-server}/bin/luantiserver --config /var/lib/luanti/server.conf --world /var/lib/luanti/world";
-      };
-    };
-  };
 }
