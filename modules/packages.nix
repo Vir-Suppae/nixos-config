@@ -94,8 +94,8 @@ in
 
   environment.systemPackages = with pkgs; [
     gtk3
-    xfconf
-    xfce4-settings
+    # xfconf
+    # xfce4-settings
     unipicker
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.luattyss
     scrap
