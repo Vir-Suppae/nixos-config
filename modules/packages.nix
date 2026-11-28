@@ -56,7 +56,19 @@ in
         tab_bar_style = "powerline";
         tab_bar_min_tabs = 1;
         # tab_activity_symbol = "⌬";
-        shell = "/run/current-system/sw/bin/nu -e /run/current-system/sw/bin/fastfetch";
+        shell = "/run/current-system/sw/bin/nu -e ${pkgs.lib.getExe (
+          inputs.wrappers.lib.wrapPackage (
+            { ... }: {
+              inherit pkgs;
+
+              package = pkgs.fastfetch;
+
+              flags = {
+                "-c" = "${./configs/fastfetch.jsonc}";
+              };
+            }
+          )
+        )}";
         editor = "/run/current-system/sw/bin/hx";
         allow_remote_control = "yes";
       };
@@ -94,8 +106,6 @@ in
 
   environment.systemPackages = with pkgs; [
     gtk3
-    # xfconf
-    # xfce4-settings
     unipicker
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.luattyss
     scrap
