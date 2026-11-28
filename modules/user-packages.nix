@@ -3,7 +3,6 @@
   users.users."vir-suppae" = {
     packages = with pkgs; [
       brave
-      fastfetch
       eza
       ripgrep
       fd
