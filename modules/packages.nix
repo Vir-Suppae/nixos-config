@@ -85,6 +85,7 @@ in
     };
     nushell = {
       enable = true;
+      "config.nu".path = ./configs/config.nu;
     };
   };
 
