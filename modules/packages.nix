@@ -78,7 +78,7 @@ in
     };
     fastfetch = {
       enable = true;
-      settings = builtins.fromJSON (./configs/fastfetch.jsonc);
+      settings = builtins.fromJSON builtins.readFile ./configs/fastfetch.jsonc;
     };
   };
 
