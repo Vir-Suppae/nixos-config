@@ -3,16 +3,17 @@
   users.users."vir-suppae" = {
     packages = with pkgs; [
       brave
-      (inputs.wrappers.lib.wrapPackage (
-          { ... }: {
-            inherit pkgs;
+      fastfetch
+      # (inputs.wrappers.lib.wrapPackage (
+      #     { ... }: {
+      #       inherit pkgs;
 
-            package = pkgs.fastfetch;
+      #       package = pkgs.fastfetch;
 
-            flags = {
-              "-c" = "${./configs/fastfetch.jsonc}";
-            };
-        }))
+      #       flags = {
+      #         "-c" = "${./configs/fastfetch.jsonc}";
+      #       };
+      #   }))
       eza
       ripgrep
       fd

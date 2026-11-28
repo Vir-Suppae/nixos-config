@@ -55,8 +55,8 @@ in
         tab_bar_edge = "top";
         tab_bar_style = "powerline";
         tab_bar_min_tabs = 1;
-        tab_activity_symbol = "⌬";
-        shell = "/run/current-system/sw/bin/nu -e fastfetch";
+        # tab_activity_symbol = "⌬";
+        shell = "/run/current-system/sw/bin/nu -e /run/current-system/sw/bin/fastfetch";
         editor = "/run/current-system/sw/bin/hx";
         allow_remote_control = "yes";
       };
