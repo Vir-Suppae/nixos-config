@@ -15,6 +15,7 @@ in
     (inputs.wrappers.lib.getInstallModule { name = "kitty"; value = inputs.wrappers.lib.wrapperModules.kitty; })
     (inputs.wrappers.lib.getInstallModule { name = "helix"; value = inputs.wrappers.lib.wrapperModules.helix; })
     (inputs.wrappers.lib.getInstallModule { name = "nushell"; value = inputs.wrappers.lib.wrapperModules.nushell; })
+    (inputs.wrappers.lib.getInstallModule { name = "fastfetch"; value = inputs.wrappers.lib.wrapperModules.fastfetch; })
   ];
 
   wrappers = {
@@ -56,19 +57,7 @@ in
         tab_bar_style = "powerline";
         tab_bar_min_tabs = 1;
         # tab_activity_symbol = "⌬";
-        shell = "/run/current-system/sw/bin/nu -e ${pkgs.lib.getExe (
-          inputs.wrappers.lib.wrapPackage (
-            { ... }: {
-              inherit pkgs;
-
-              package = pkgs.fastfetch;
-
-              flags = {
-                "-c" = "${./configs/fastfetch.jsonc}";
-              };
-            }
-          )
-        )}";
+        shell = "/run/current-system/sw/bin/nu -e /run/current-system/sw/bin/fastfetch";
         editor = "/run/current-system/sw/bin/hx";
         allow_remote_control = "yes";
       };
@@ -86,6 +75,10 @@ in
     nushell = {
       enable = true;
       "config.nu".path = ./configs/config.nu;
+    };
+    fastfetch = {
+      enable = true;
+      settings = builtins.fromJSON ./configs/fastfetch.jsonc;
     };
   };
 
@@ -116,6 +109,15 @@ in
     wayland-utils
     wl-clipboard
     wayland-scanner
+    # (inputs.wrappers.lib.wrapPackage (
+    #   { ... }: {
+    #     inherit pkgs;
+    #     package = pkgs.fastfetch;
+    #     flags = {
+    #       "-c" = "${./configs/fastfetch.jsonc}";
+    #     };
+    #   }
+    # ))
   ];
 
   fonts.packages = with pkgs; [ nerd-fonts.hack ];
