@@ -23,7 +23,6 @@ in
       enable = true;
       configFile.path = ./configs/git.ini;
     };
-    opencode.enable = true;
     fuzzel = {
       enable = true;
       settings = {
