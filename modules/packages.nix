@@ -56,7 +56,6 @@ in
         tab_bar_edge = "top";
         tab_bar_style = "powerline";
         tab_bar_min_tabs = 1;
-        # tab_activity_symbol = "⌬";
         shell = "/run/current-system/sw/bin/nu -e /run/current-system/sw/bin/fastfetch";
         editor = "/run/current-system/sw/bin/hx";
         allow_remote_control = "yes";
@@ -96,6 +95,9 @@ in
           });
       enable = true;
     };
+    firefox = {
+      enable = true;
+    };
   };
 
   environment.systemPackages = with pkgs; [
@@ -109,15 +111,6 @@ in
     wayland-utils
     wl-clipboard
     wayland-scanner
-    # (inputs.wrappers.lib.wrapPackage (
-    #   { ... }: {
-    #     inherit pkgs;
-    #     package = pkgs.fastfetch;
-    #     flags = {
-    #       "-c" = "${./configs/fastfetch.jsonc}";
-    #     };
-    #   }
-    # ))
   ];
 
   fonts.packages = with pkgs; [ nerd-fonts.hack ];

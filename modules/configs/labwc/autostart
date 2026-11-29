@@ -1,3 +1,2 @@
 systemctl --user --no-block start labwc-session.target &
 swaybg -c 88aaee -i /etc/assets/wallpaper.png &
-# xfsettingsd &
