@@ -110,6 +110,7 @@ in
     wayland-utils
     wl-clipboard
     wayland-scanner
+    carapace
   ];
 
   fonts.packages = with pkgs; [ nerd-fonts.hack ];
