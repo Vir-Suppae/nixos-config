@@ -1,6 +1,5 @@
 {
   imports = [
-    ../hosts/hardware-configuration.nix
     ./packages.nix
     ./boot.nix
     ./networking.nix
