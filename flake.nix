@@ -7,18 +7,21 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
     };
-    outputs = { self, ... }@inputs: {
-        nixosConfigurations = {
-            "ideapad-15IML05" = inputs.nixpkgs.lib.nixosSystem {
-                specialArgs = {
-                    inherit inputs;
-                };
-                modules = [
-                    ./modules/conf.nix
-                    ./hosts/15IML05.nix
-                ];
+    outputs = { self, ... }@inputs:
+    let
+        mkHost = hardware: inputs.nixpkgs.lib.nixosSystem {
+            specialArgs = {
+                inherit inputs;
             };
-
+            modules = [
+                ./modules/conf.nix
+                hardware
+            ];
+        };
+    in
+    {
+        nixosConfigurations = {
+            "ideapad-15IML05" = mkHost ./hosts/15IML05.nix;
             nixos = self.nixosConfigurations."ideapad-15IML05";
         };
         packages = builtins.mapAttrs (system: pkgs: {
